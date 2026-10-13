@@ -750,88 +750,64 @@ div.logContainer:hover {
 
 #pills-tab {
     .nav-link {
-        /* padding: 0.5rem 0.5rem; */
-        padding: 0.25rem;
-        /* width: 100%; */
-        border-radius: 0.5rem !important;
-        margin-bottom: 1rem;
+        padding: var(--sp-1);
+        margin-bottom: var(--sp-2);
+        border-radius: 8px;
 
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 0.1rem;
+        gap: 2px;
 
-        font-size: 0.8em;
+        font-size: var(--fs-xs);
         font-weight: 600;
-        color: var(--spica-ink);
+        color: var(--text-2);
+        transition: color var(--ease);
 
         .nav-item-icon-container {
-            border-radius: 0.5rem;
-            padding: 0.5rem;
-            transition: all 0.2s ease-in-out;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 32px;
+            border-radius: 8px;
+            transition: background-color var(--ease);
+
             i {
-                font-size: 18px;
-                transition: all 0.2s ease-in-out;
-            }
-
- 
-        }
-
-        &:not(.active) {
-            .nav-item-icon-container:hover {
-                background-color: rgba(36, 168, 197, 0.12);
-                i {
-                    transform: scale(1.1);
-                }
-            
+                font-size: 16px;
             }
         }
 
+        &:hover:not(.active) {
+            color: var(--text-1);
+
+            .nav-item-icon-container {
+                background-color: var(--surface-2);
+            }
+        }
     }
 
     &.nav-pills .nav-link.active,
     &.nav-pills .show > .nav-link {
-        background-color: transparent !important;
-        color: var(--spica-ink);
-
-        /* color: #2589bf; */
-        /* font-weight: 700; */
-        /* background-color: white; */
-        /* #FEFDFC; */
+        background-color: transparent;
+        color: var(--accent);
 
         .nav-item-icon-container {
-            background-image: linear-gradient(125deg, rgba(33, 84, 148, 0.96), rgba(47, 111, 179, 0.95) 48%, rgba(36, 168, 197, 0.94));
-            box-shadow: 0 10px 20px rgba(47, 111, 179, 0.25);
+            background-color: var(--accent-soft);
 
             i {
-                color: #ffffff;
+                color: var(--accent);
+
                 &.fa-chess-king,
                 &.fa-lightbulb,
                 &.fa-flag,
                 &.fa-clock {
                     font-weight: 900;
                 }
-
             }
         }
     }
-
-    /* background-image: -webkit-gradient(linear, left top, right bottom, from(#3b8fc2), to(#DD203E)); */
-
-    /* background-image: linear-gradient(90deg, #3c5081, #b82f4e); */
-    /* background-image: linear-gradient(80deg, #384674, #2b3864); */
 }
-
-/* #pills-tab a.nav-link:not(.active),
-#pills-tab a.nav-link:hover:not(.active) {
-    color: white !important;
-} */
-
-/* #pills-tab a.nav-link.active {
-    border-bottom: rgb(102, 153, 204) 2px solid;
-    font-size: 1.5em;
-    background-color: transparent !important;
-} */
 
 .btn-transparent {
     color: #212529;
