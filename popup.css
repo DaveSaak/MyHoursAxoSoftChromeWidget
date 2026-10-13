@@ -21,24 +21,22 @@ html {
 }
 
 body {
-    background-color: var(--popup-bg);
-    background-image:
-        radial-gradient(1200px 540px at -12% -18%, color-mix(in srgb, var(--theme-primary) 22%, transparent) 0%, color-mix(in srgb, var(--theme-primary) 12%, transparent) 42%, color-mix(in srgb, var(--theme-primary) 3%, transparent) 60%, transparent 78%),
-        radial-gradient(860px 460px at 110% -12%, color-mix(in srgb, var(--theme-secondary) 18%, transparent) 0%, color-mix(in srgb, var(--theme-secondary) 8%, transparent) 46%, transparent 72%),
-        linear-gradient(160deg, color-mix(in srgb, var(--popup-bg) 50%, white) 0%, var(--popup-bg) 44%, color-mix(in srgb, var(--popup-bg) 85%, #888) 100%);
+    background: var(--surface-0);
     position: relative;
     overflow: hidden;
-    color: var(--spica-ink);
+    color: var(--text-1);
+    font-family: var(--font);
+    font-size: var(--fs-md);
+    -webkit-font-smoothing: antialiased;
 }
 
-
-
-body::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: none;
+#mhTotal,
+#axoTotal,
+#ahAttendance,
+.log-time,
+.statistics-sm div:first-child,
+.statistics-xs div:first-child {
+    font-variant-numeric: tabular-nums;
 }
 
 .main-nav {

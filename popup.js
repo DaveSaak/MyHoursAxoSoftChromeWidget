@@ -68,7 +68,7 @@ function popup() {
         const supportedThemes = ['spica', 'desert', 'frost', 'forrest', 'bloom', 'cave', 'meadow', 'aurora'];
         const activeTheme = supportedThemes.includes(normalizedTheme) ? normalizedTheme : 'spica';
 
-        $('body').removeClass('theme-spica theme-desert theme-frost theme-forrest theme-bloom');
+        $('body').removeClass(supportedThemes.map(theme => `theme-${theme}`).join(' '));
         $('body').addClass(`theme-${activeTheme}`);
     }
 
