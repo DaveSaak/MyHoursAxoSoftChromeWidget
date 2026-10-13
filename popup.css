@@ -967,6 +967,12 @@ div.logContainer:hover {
     text-transform: uppercase;
 }
 
+.logContainer .logContainerGrid .log-activity {
+    color: #5b6369;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
 .logContainer .logContainerGrid .tags.no-tags {
     color: rgb(182 40 40);
 }

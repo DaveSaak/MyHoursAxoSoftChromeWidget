@@ -663,6 +663,10 @@ function popup() {
             logContainerGrid.append(tagsCell);
             const projectName = log.clientName + ' / ' + log.projectName;  //log.devOpsItem.parents[0].fields['System.TeamProject'];
             let parentInfo = $("<div class='log-sub-title'>").append($("<span>").text(`${projectName}`))
+            const activityLabel = getLogActivityLabel(log);
+            if (activityLabel) {
+                parentInfo.append($("<span>").addClass('log-activity ml-2').text(activityLabel));
+            }
             tagsCell.append(parentInfo);
 
           
@@ -1049,6 +1053,20 @@ function popup() {
         }
     }
 
+
+    // display label of the log's "Activity" custom field (configured in contextMenuCustomFields); raw value if no label matches
+    function getLogActivityLabel(log) {
+        const fieldConfig = (_this.options.platforms.myHours.contextMenuCustomFields ?? [])
+            .find(x => x.name?.toLowerCase() === 'activity');
+        if (!fieldConfig) return null;
+
+        const value = log.customFieldValues?.find(x => x.id === fieldConfig.id)?.value;
+        if (!value) return null;
+
+        const entry = (fieldConfig.values ?? [])
+            .find(x => (typeof x === 'string' ? x : x.value) === value);
+        return (typeof entry === 'object' ? entry.label : null) ?? value;
+    }
 
     function getLogs() {
         let fetchLogsId = moment().valueOf();
