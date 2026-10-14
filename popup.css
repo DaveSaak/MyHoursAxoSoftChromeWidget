@@ -29,10 +29,14 @@ body {
     flex: 0 0 60px;
 }
 
+/* Content sits on a white panel; only the nav rail shows the grey page surface */
 .main-container {
-    margin: 0.5rem;
-
-    padding: 0.5rem;
+    margin: var(--sp-2) var(--sp-2) var(--sp-2) 0;
+    padding: var(--sp-2);
+    background-color: var(--surface-1);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-1);
 }
 
 .tab-content {
@@ -603,14 +607,8 @@ div.logContainer {
 
 .logContainer:hover,
 .logContainer.active {
-    background-color: var(--surface-1);
-    border-radius: var(--r-sm);
-}
-
-/* DevOps "My items" rows sit inside white cards, so hover needs a darker surface there */
-.card .logContainer:hover,
-.card .logContainer.active {
     background-color: var(--surface-2);
+    border-radius: var(--r-sm);
 }
 
 .logContainer.no-tags {
@@ -801,7 +799,7 @@ div.logContainer {
 }
 
 .pull-request:hover {
-    background-color: var(--surface-1);
+    background-color: var(--surface-2);
 }
 
 .timeline-gap {
@@ -818,7 +816,7 @@ div.logContainer {
     min-height: 2.5rem;
     min-width: 2.5rem;
     border-radius: var(--r-pill);
-    border: 2px solid var(--surface-0);
+    border: 2px solid var(--surface-1);
     background-color: var(--accent);
     color: var(--accent-contrast);
     box-shadow: var(--shadow-1);
