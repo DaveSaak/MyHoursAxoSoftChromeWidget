@@ -127,18 +127,21 @@ div#logs li .column {
 }
 
 .customScroller::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
 }
 
 .customScroller::-webkit-scrollbar-track {
-    box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.25);
-    border-radius: 2px;
+    background: transparent;
 }
 
 .customScroller::-webkit-scrollbar-thumb {
-    border-radius: 2px;
-    box-shadow: inset 0 0 12px #2c7baf;
+    background-color: var(--border);
+    border-radius: var(--r-pill);
+}
+
+.customScroller::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-3);
 }
 
 .timelineItem {
@@ -188,7 +191,7 @@ div#logs li .column {
     top: 0px;
     height: 55px;
     position: absolute;
-    background-color: #3b8fc2;
+    background-color: var(--accent);
 }
 
 /* .timeline-tick-now::before, */
@@ -198,14 +201,10 @@ div#logs li .column {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background-color: #3b8fc2;
+    background-color: var(--accent);
     left: 50%;
     transform: translateX(-50%);
 }
-
-/* .timeline-tick-now::after{
-    top: 52px;
-  } */
 
 .timeline-time {
     width: 20px;
@@ -340,11 +339,11 @@ div#logs li .column {
 }
 
 .btn.roundButton.success:hover {
-    color: var(--success);
+    color: var(--c-success);
 }
 
 .btn.roundButton.danger:hover {
-    color: var(--danger);
+    color: var(--c-danger);
 }
 
 :focus-visible,
@@ -657,11 +656,8 @@ div.logContainer {
 }
 
 .calendar-day {
-    background-color: #ededed;
-    /* border: 2px solid white; */
-}
-
-.calendar-day-blank {
+    background-color: var(--surface-2);
+    border-radius: 3px;
 }
 
 .calendar-day-lowlight {
@@ -670,7 +666,8 @@ div.logContainer {
 }
 
 .calendar-day-highlight {
-    border: solid #614e4e 1px;
+    outline: 1.5px solid var(--accent);
+    background-color: var(--accent-soft);
     transform: scale(1.3);
 }
 
@@ -682,7 +679,8 @@ div.logContainer {
 }
 
 .calendar-day-name {
-    font-size: 0.7em;
+    font-size: var(--fs-xs);
+    color: var(--text-3);
 }
 
 /* .logs {
@@ -707,7 +705,7 @@ div.logContainer {
 }
 
 .logContainer.no-tags {
-    background-color: color-mix(in srgb, var(--danger) 7%, transparent);
+    background-color: color-mix(in srgb, var(--c-danger) 7%, transparent);
 }
 
 .logContainer.edit-mode,
@@ -762,7 +760,7 @@ div.logContainer {
 }
 
 .logContainer .logContainerGrid .tags.no-tags {
-    color: var(--danger);
+    color: var(--c-danger);
 }
 
 .logContainer .logContainerGrid .log-title {
@@ -1008,3 +1006,31 @@ div.logContainer {
 .btn.kaboom-button:hover .kaboom-text {
     display: block;
 } */
+
+/* toastr — card style with semantic left bar. sds.css forces .toast { border: 0 !important },
+   so the hairline and the bar are drawn with inset shadows instead of borders. */
+#toast-container > div {
+    --toast-bar: var(--text-3);
+    background-color: var(--surface-1);
+    background-image: none !important; /* toastr.min.css sets icons with !important; white icons are invisible on white */
+    color: var(--text-1);
+    border-radius: var(--r-md);
+    box-shadow: inset 4px 0 0 var(--toast-bar), inset 0 0 0 1px var(--border), var(--shadow-2);
+    padding: var(--sp-3) var(--sp-4) var(--sp-3) 20px;
+    font-size: var(--fs-md);
+    opacity: 1;
+}
+
+#toast-container > div:hover {
+    box-shadow: inset 4px 0 0 var(--toast-bar), inset 0 0 0 1px var(--border), var(--shadow-2);
+}
+
+#toast-container > .toast-success { --toast-bar: var(--c-success); }
+#toast-container > .toast-error   { --toast-bar: var(--c-danger); }
+#toast-container > .toast-info    { --toast-bar: var(--accent); }
+#toast-container > .toast-warning { --toast-bar: #d9a21b; }
+
+#toast-container .toast-close-button {
+    color: var(--text-3);
+    text-shadow: none;
+}
