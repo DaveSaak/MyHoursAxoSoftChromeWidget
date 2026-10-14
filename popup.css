@@ -812,56 +812,67 @@ div.logContainer {
     display: none;
 }
 
-.btn.kaboom-button {
-    min-height: 2.5rem;
-    min-width: 2.5rem;
-    border-radius: var(--r-pill);
-    border: 2px solid var(--surface-1);
-    background-color: var(--accent);
-    color: var(--accent-contrast);
-    box-shadow: var(--shadow-1);
-    display: flex;
-    flex-direction: row;
-    gap: var(--sp-2);
-    align-items: center;
-    margin-left: -0.85rem;
-    transition: transform var(--ease), box-shadow var(--ease);
-}
-
-.btn.kaboom-button i {
-    font-size: 0.8em;
-}
-
-.btn.kaboom-button:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-2);
-    z-index: 1;
-}
-
-.kaboom-text {
-    font-size: 0.8em;
-}
-
+/* Kabooms: each group is a strip tinted with its colour (--kb-color, set inline from
+   the kaboom definition); buttons are quiet icons that fill solid on hover. */
 .kaboom-toolbar {
     display: flex;
     flex-direction: row;
-    gap: 0.9rem;
-    align-items: center;
     flex-wrap: wrap;
-    margin-top: 0.5rem;
-    margin-bottom: 0.125rem;
+    align-items: center;
+    gap: var(--sp-2);
+    margin-top: var(--sp-2);
+    margin-bottom: 2px;
 }
 
 .kaboom-group {
+    --kb-color: var(--accent);
     display: flex;
     flex-direction: row;
-    align-items: center;
     flex-wrap: wrap;
-    border-radius: 3rem;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: var(--r-md);
+    background-color: color-mix(in srgb, var(--kb-color) 12%, transparent);
 }
 
-.draggable {
-    border-radius: var(--r-pill) !important;
+.btn.kaboom-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--sp-1);
+    min-width: 30px;
+    height: 30px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 7px;
+    background-color: transparent;
+    color: color-mix(in srgb, var(--kb-color) 85%, #000);
+    box-shadow: none;
+    transition: background-color var(--ease), color var(--ease), transform var(--ease);
+}
+
+.btn.kaboom-button:hover,
+.btn.kaboom-button:focus-visible {
+    background-color: var(--kb-color);
+    color: var(--kb-contrast, #ffffff);
+}
+
+.btn.kaboom-button:active {
+    transform: scale(0.94);
+}
+
+.btn.kaboom-button i {
+    font-size: 13px;
+}
+
+.btn.kaboom-button.draggable {
+    cursor: grab;
+}
+
+.kaboom-text {
+    font-size: var(--fs-sm);
+    font-weight: 600;
 }
 
 .dragging {

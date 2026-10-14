@@ -110,16 +110,16 @@ function popup() {
             let toolbar = $('.kaboom-toolbar');
             
             _this.options.kaboomDefinitions.forEach((kaboomDefinition, kaboomIndex) => {
-                if (kaboomDefinition.actions) {
-                    //group definition
-                    let group = $('<div>').addClass('kaboom-group');
-                    //console.log(group.pullRight);
-                    if (kaboomDefinition.pullRight) {
-                        group.css('margin-left', 'auto');
-                    }
-                    toolbar.append(group);
+                // every kaboom sits in a strip tinted with its group's colour
+                let group = $('<div>').addClass('kaboom-group');
+                setKaboomColors(group[0], kaboomDefinition.backgroundColor);
+                if (kaboomDefinition.pullRight) {
+                    group.css('margin-left', 'auto');
+                }
+                toolbar.append(group);
 
-                    kaboomDefinition.actions.forEach((action, actionIndex) => {   
+                if (kaboomDefinition.actions) {
+                    kaboomDefinition.actions.forEach((action, actionIndex) => {
                         action.backgroundColor = action.backgroundColor || kaboomDefinition.backgroundColor;
                         action.color = kaboomDefinition.color;
                         action.kaboomIndex = kaboomIndex;
@@ -130,7 +130,7 @@ function popup() {
                      });
                 } else {
                     let kaboomButton = getKaboomButton(kaboomDefinition);
-                    toolbar.append(kaboomButton);
+                    group.append(kaboomButton);
                 }
             });
             activateDraggableKabooms();
@@ -2013,11 +2013,9 @@ function popup() {
             .addClass("btn kaboom-button")
             .attr("title", kaboomDefinition.description)
             .attr("data-toggle", "tooltip")
-            .css("background-color", kaboomDefinition.backgroundColor)
             .attr("data-placement", "bottom")
             .attr("data-kaboom-index", kaboomDefinition.kaboomIndex)
             .attr("data-action-index", kaboomDefinition.actionIndex)
-            .css("color", kaboomDefinition.color)
             .append(kaboomDefinition.text ? $('<span>')
                 .text(kaboomDefinition.text)
                 .addClass('kaboom-text') : undefined)
@@ -2026,6 +2024,8 @@ function popup() {
                 kaboom(kaboomDefinition);
                 event.preventDefault();
             });
+
+            setKaboomColors(kaboomButton[0], kaboomDefinition.backgroundColor, kaboomDefinition.color);
 
             if (isDraggable) {
                 kaboomButton.attr('draggable', true);
@@ -2041,6 +2041,16 @@ function popup() {
 
     }
 
+    // colours are optional in kaboom definitions; unset ones fall back to the theme accent in CSS
+    function setKaboomColors(element, backgroundColor, color) {
+        if (backgroundColor) {
+            element.style.setProperty('--kb-color', backgroundColor);
+        }
+        if (color) {
+            element.style.setProperty('--kb-contrast', color);
+        }
+    }
+
     function activateDraggableKabooms() {
         const draggables = document.querySelectorAll('.draggable');
     
@@ -2053,9 +2063,8 @@ function popup() {
                 };
                 e.dataTransfer.setData('application/json', JSON.stringify(dataObj));
 
-                const bgColor = window.getComputedStyle(e.target).backgroundColor;
-                // console.log(bgColor);
-                updateCSSClass("drag-over", { backgroundColor: rgbToHex(bgColor, 0.1) });
+                const kaboomColor = getComputedStyle(item).getPropertyValue('--kb-color').trim() || 'var(--accent)';
+                updateCSSClass("drag-over", { backgroundColor: `color-mix(in srgb, ${kaboomColor} 12%, transparent)` });
 
 
                 item.classList.add('dragging');
@@ -2118,19 +2127,6 @@ function popup() {
                 }
             });
         });
-    }
-
-    function rgbToHex(rgb, alpha = 1) {
-        const match = rgb.match(/\d+/g); // Extract numbers
-        if (!match || match.length < 3) return "#000000"; // Default if no match
-    
-        // Convert RGB to Hex
-        const hex = match.slice(0, 3).map(x => parseInt(x).toString(16).padStart(2, "0")).join("");
-    
-        // Convert Alpha to Hex (0 to 1 range → 00 to FF)
-        const alphaHex = Math.round(alpha * 255).toString(16).padStart(2, "0");
-    
-        return `#${hex}${alphaHex}`; // Return with Alpha
     }
 
     function updateCSSClass(className, newStyles) {
