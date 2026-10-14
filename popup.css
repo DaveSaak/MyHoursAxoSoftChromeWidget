@@ -607,6 +607,12 @@ div.logContainer {
     border-radius: var(--r-sm);
 }
 
+/* DevOps "My items" rows sit inside white cards, so hover needs a darker surface there */
+.card .logContainer:hover,
+.card .logContainer.active {
+    background-color: var(--surface-2);
+}
+
 .logContainer.no-tags {
     background-color: color-mix(in srgb, var(--c-danger) 7%, transparent);
 }
@@ -813,6 +819,8 @@ div.logContainer {
     min-width: 2.5rem;
     border-radius: var(--r-pill);
     border: 2px solid var(--surface-0);
+    background-color: var(--accent);
+    color: var(--accent-contrast);
     box-shadow: var(--shadow-1);
     display: flex;
     flex-direction: row;
@@ -863,9 +871,9 @@ div.logContainer {
 }
 
 .drag-over {
-    border-style: dashed;
+    outline: 1px dashed var(--text-3);
+    outline-offset: -1px;
     background-color: var(--surface-2);
-    border-width: 1px;
 }
 
 /* toastr — card style with semantic left bar. sds.css forces .toast { border: 0 !important },
