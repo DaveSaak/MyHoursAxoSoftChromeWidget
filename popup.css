@@ -373,23 +373,7 @@ div#logs div:hover .tag.tag-button {
 }
 
 div.logContainer {
-    border-radius: 0.25rem;
     position: relative;
-    /* border-color: transparent; */
-}
-
-div.logContainer.active,
-div.logContainer:hover {
-    box-shadow: 0 0.1rem 0.45rem rgb(0 0 0 / 20%);
-
-    border-color: coral;
-
-    /* background-color: #f1f1f157; */
-    /* font-weight: 800; */
-    /* color: black; */
-
-    /* transform: scale(1.01); */
-    /* transition: all 0.2s; */
 }
 
 .tag.worklogType {
@@ -707,34 +691,30 @@ div.logContainer:hover {
 } */
 
 .logContainer {
-    padding: 0.75rem;
-    margin-bottom: 0.5rem;
-    margin-right: 0.5rem;
-    margin-left: 0.5rem;
+    padding: 10px var(--sp-3);
+    margin: 0 var(--sp-2);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background-color: transparent;
+    transition: background-color var(--ease);
+}
 
-    border-radius: 0.25rem;
-    border-style: solid;
-    border-color: rgb(228, 228, 228);
-    border-width: 1px;
-
-    background-color: white;
-
-    /* box-shadow:0 0.5rem 1rem rgb(0 0 0 / 15%); */
-    /* box-shadow: 0 0.3rem 0.45rem rgb(0 0 0 / 8%); */
-
-    /* border: rgba(211, 211, 211, 0.521) 1px solid; */
-    /* margin: 1rem; */
+.logContainer:hover,
+.logContainer.active {
+    background-color: var(--surface-1);
+    border-radius: var(--r-sm);
 }
 
 .logContainer.no-tags {
-    background-color: #b6282812;
+    background-color: color-mix(in srgb, var(--danger) 7%, transparent);
 }
 
 .logContainer.edit-mode,
 .logContainer:hover.edit-mode {
-    box-shadow: 0 0.3rem 0.45rem rgb(0 0 0 / 16%);
-    /* background-color: #DEE2E6; */
-    /* background-color: #f6f6f6; */
+    background-color: var(--surface-1);
+    border-radius: var(--r-md);
+    box-shadow: var(--shadow-2);
 }
 
 .logContainer .logContainerGrid {
@@ -750,11 +730,9 @@ div.logContainer:hover {
 
 .logContainer .logContainerGrid .log-color-bar {
     grid-area: log-color-bar;
-
-    width: 0.3rem;
-    height: 3.3rem;
-    height: 98%;
-    border-radius: 10%;
+    width: 3px;
+    height: 100%;
+    border-radius: 2px;
 }
 
 .logContainer .logContainerGrid .log-tags {
@@ -767,84 +745,80 @@ div.logContainer:hover {
 }
 
 .logContainer .logContainerGrid .tags {
-    color: #5b6369;
-    font-size: 0.7rem;
-    text-transform: uppercase;
+    color: var(--text-3);
+    font-size: var(--fs-xs);
+    font-weight: 500;
 }
 
 .logContainer .logContainerGrid .log-activity {
-    color: #5b6369;
-    font-size: 0.7rem;
-    text-transform: uppercase;
+    display: inline-block;
+    padding: 0 var(--sp-2);
+    border-radius: var(--r-pill);
+    background-color: var(--surface-2);
+    color: var(--text-2);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 18px;
 }
 
 .logContainer .logContainerGrid .tags.no-tags {
-    color: rgb(182 40 40);
+    color: var(--danger);
 }
 
 .logContainer .logContainerGrid .log-title {
     grid-area: log-title;
-    font-weight: 650;
-    font-size: 1.1rem;
+    font-weight: 600;
+    font-size: var(--fs-lg);
+    color: var(--text-1);
 }
 
 .logContainer .logContainerGrid .log-sub-title {
     grid-area: log-sub-title;
-    font-size: 0.8rem;
+    font-size: var(--fs-sm);
     overflow: hidden;
     font-weight: 500;
+    color: var(--text-2);
 }
 
 .logContainer .logContainerGrid .log-comment {
     grid-area: log-comment;
-    /* font-size: 80%; */
-    font-size: 90%;
+    font-size: var(--fs-md);
     font-weight: 400;
-    /* font-style: italic; */
-    margin-top: 0.25rem;
+    color: var(--text-2);
+    margin-top: var(--sp-1);
 }
 
 .logContainer .logContainerGrid .log-time {
     grid-area: log-time;
     text-align: end;
-    margin-right: 1rem;
-    font-weight: 650;
-    font-size: 1.1rem;
+    margin-right: var(--sp-4);
+    font-weight: 600;
+    font-size: var(--fs-lg);
     display: flex;
     flex-direction: column;
 }
 
 .logContainer .log-actions {
-    grid-area: log-actionsX;
     display: none;
-
     position: absolute;
     right: 5px;
     top: -0.95rem;
-    background-color: #ffffff;
-    padding: 0.125rem;
-    border-radius: 1rem;
-    border: 1px solid #d7d0d0;
-
-    &:hover {
-        border-color: coral;
-    }
+    z-index: 2;
+    background-color: var(--surface-1);
+    padding: 2px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-1);
 
     .action-button {
-        color: rgb(90, 89, 89);
+        color: var(--text-2);
         line-height: 1.3rem;
-        border-radius: 0.75rem;
-        transition: all 0.2s ease-in;
+        border-radius: var(--r-pill);
+        transition: color var(--ease), background-color var(--ease);
 
         &:hover {
-            color: black;
-            i {
-                transform: scale(1.1);
-            }
-        }
-
-        i {
-            /* font-size: 0.9rem; */
+            color: var(--text-1);
+            background-color: var(--surface-2);
         }
     }
 }
@@ -856,12 +830,11 @@ div.logContainer:hover {
 .logContainer .logContainerGrid .log-effort {
     grid-area: log-effort;
     display: flex;
-    gap: 0.25rem;
+    gap: var(--sp-1);
     justify-content: end;
-    margin-right: 0.75rem;
-
-    color: #6c757d;
-    font-size: 0.8rem;
+    margin-right: var(--sp-3);
+    color: var(--text-3);
+    font-size: var(--fs-sm);
 }
 
 .logContainer .edit-comment-button {
@@ -873,14 +846,6 @@ div.logContainer:hover {
 .logContainer .logContainerGrid:hover .edit-comment-button {
     display: inline-block;
 }
-
-/* .logContainer .logContainerGrid:hover .log-effort{
-    display: none;
-}
-
-.logContainer .logContainerGrid:hover .log-time{
-    display: none;
-} */
 
 .devops-task-state-new {
     border-color: #b2b2b2;
@@ -908,7 +873,7 @@ div.logContainer:hover {
 }
 
 .effort-info {
-    color: #5b6369;
+    color: var(--text-3);
 }
 
 .empty-state-image {
@@ -936,12 +901,13 @@ div.logContainer:hover {
 } */
 
 .pull-request {
-    border-radius: 4px;
-    padding: 0.5rem;
+    border-radius: var(--r-sm);
+    padding: var(--sp-2) var(--sp-3);
+    transition: background-color var(--ease);
 }
 
 .pull-request:hover {
-    background-color: #f1f1f19e;
+    background-color: var(--surface-1);
 }
 
 .timeline-gap {
@@ -1014,8 +980,7 @@ div.logContainer:hover {
 }
 
 .draggable {
-    /* border-end-end-radius: 1px; */
-    border-radius: 1rem !important;
+    border-radius: var(--r-pill) !important;
 }
 
 .dragging {
@@ -1023,16 +988,9 @@ div.logContainer:hover {
 }
 
 .drag-over {
-    /* border-color: #5977ff !important; */
     border-style: dashed;
-    background-color: #f0f0f3;
+    background-color: var(--surface-2);
     border-width: 1px;
-
-    /* transform: rotate(0.7deg); */
-
-    /* box-shadow: 0 0.15rem 0.51rem rgba(0, 0, 0, 0.15) !important; */
-
-    /* border: 1px dashed grey !important; */
 }
 
 /* .kaboom-group button:nth-of-type(n+2) {
