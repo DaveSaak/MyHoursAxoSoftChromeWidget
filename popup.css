@@ -1,22 +1,8 @@
 html {
-    /* -webkit-transition: width 1s ease-in-out;
-    -moz-transition: width 1s ease-in-out;
-    -o-transition: width 1s ease-in-out;
-    transition: width 1s ease-in-out; */
-
     font-size: 14px !important;
-
-    /* background-image: -webkit-gradient(linear, left top, left bottom, from(#64c7a5), to(#17889e)); */
-    /* border: 5px solid white;
-    border-radius: 10px; */
-
-    /* background-image: -webkit-gradient(linear, left top, right bottom, from(#EC978C), to(#FC5296)); */
 }
 
-
-
 html {
-    /* height: initial !important; */
     height: 599px !important;
 }
 
@@ -44,31 +30,9 @@ body {
 }
 
 .main-container {
-    /* background-color: var(--panel-bg); */
-    /* border-radius: 0.5rem; */
-    /* border-top-left-radius: 1rem; */
-    /* height: calc(100% - 1rem); */
-    /* height: calc(100%); */
     margin: 0.5rem;
-    /* margin-top: 1rem; */
-    /* margin-bottom: 0.75rem; */
-    /* margin-right: 0.75rem; */
-    /* padding-bottom: 1 rem; */
 
-    /* border-color: #dfddde;
-    border-style: solid;
-    border-width: 1px; */
-
-    /* border-bottom: none;
-    border-right: none;
-    border-top: none; */
     padding: 0.5rem;
-
-    /* border: 1px solid var(--panel-border); */
-    /* box-shadow: 0 18px 36px rgba(22, 56, 97, 0.15), 0 4px 14px rgba(22, 56, 97, 0.08); */
-    /* backdrop-filter: blur(10px); */
-
-    /* margin: 1rem; */
 }
 
 .tab-content {
@@ -94,12 +58,7 @@ body {
 }
 
 .wide {
-    /* width: 800px; */
     width: 800px;
-    /* 760px; */
-    /* background: transparent; */
-
-    /* background: linear-gradient(-30deg, #cf215bE5, #cf215bE5 45%, #cf215b 45%) #fff; */
 }
 
 #loginContainer {
@@ -150,17 +109,6 @@ div#logs li .column {
     line-height: 24px;
 }
 
-/* .timelineItem:hover {
-    box-shadow: 0 0 5px rgba(81, 203, 238, 1);
-    margin-top: -2px;
-    border: 1px solid rgba(81, 203, 238, 1);
-} */
-
-/* .timelineItem:hover {
-    transform: scale(1.1) translate(0px, -2px);
-    transition: all 0.2s;
-} */
-
 .timelineItem.timeline-log:hover,
 .timelineItem.timeline-log.active {
     transform: scale(1.1) translate(0px, -3px);
@@ -168,11 +116,6 @@ div#logs li .column {
     transition: all 0.2s;
     z-index: 2;
 }
-
-/* .timelineItem.deactivate {
-    -webkit-filter: grayscale(80%) brightness(200%);;
-    transition: all 0.2s;
-} */
 
 .timelineItem.allHoursSegment:hover {
     z-index: 2;
@@ -194,7 +137,6 @@ div#logs li .column {
     background-color: var(--accent);
 }
 
-/* .timeline-tick-now::before, */
 .timeline-tick-now::after {
     content: '';
     position: absolute;
@@ -225,19 +167,10 @@ div#logs li .column {
     border-width: 1px;
     border-style: solid;
     background: var(--log-color);
-    /* border-color: var(--log-color); */
     border-color: color-mix(in srgb, var(--log-color) 44.25%, #000000 21.34%);
-
-    /* &.non-product-log {
-        background-image: repeating-linear-gradient(65deg, rgba(0, 0, 0, 0.08) 0px, rgba(0, 0, 0, 0.08) 4px, transparent 4px, transparent 8px);
-    } */
-
 }
 
 .timeline-log.no-tags {
-    /* border-width: 2px;
-    border-color: red;
-    border-style: dashed; */
     border-width: 2px;
     border-style: solid;
     background-color: white !important;
@@ -248,7 +181,6 @@ div#logs li .column {
     top: 18px;
     height: 18px;
     position: absolute;
-    /* background-color: rgba(55, 109, 148); */
     border-radius: 1px;
     opacity: 0.5;
 }
@@ -281,7 +213,6 @@ div#logs li .column {
     top: 22px;
     height: 10px;
     width: 10px;
-    /* border-radius: 100%; */
     transform: rotateY(0deg) rotate(45deg);
 }
 
@@ -364,7 +295,6 @@ div#logs li .column {
 
 .tag.tag-button {
     display: none;
-    /* background-color: darkseagreen; */
 }
 
 div#logs div:hover .tag.tag-button {
@@ -379,10 +309,6 @@ div.logContainer {
     width: 120px;
 }
 
-/* .tag.axoItemName {
-      max-width: 200px;
-  } */
-
 .leftDrag {
     display: none;
     position: absolute;
@@ -390,7 +316,6 @@ div.logContainer {
     top: 0;
     bottom: 0;
     width: 8px;
-    /* cursor: w-resize;       */
 }
 
 .rightDrag {
@@ -400,14 +325,7 @@ div.logContainer {
     top: 0;
     bottom: 0;
     width: 8px;
-    /* cursor: w-resize;       */
 }
-
-/* #logsContainer {
-    max-height: 290px;
-    overflow-y: auto;
-    overflow-x: hidden;
-  } */
 
 .noselect {
     user-select: none;
@@ -470,10 +388,6 @@ div.logContainer {
 .logContainer:hover .columnActions {
     display: block;
 }
-
-/* #home .statistics .sublabel{
-    font-size: 0.8rem;
-} */
 
 #balanceContainer .statistics .sublabel {
     font-size: 0.8rem;
@@ -574,11 +488,6 @@ div.logContainer {
     font-weight: 600;
 }
 
-.stats-sub-data {
-    /* font-weight: 300;
-    font-size: 0.8em; */
-}
-
 #pills-tab {
     .nav-link {
         padding: var(--sp-1);
@@ -661,7 +570,6 @@ div.logContainer {
 }
 
 .calendar-day-lowlight {
-    /* border: solid #614e4e 1px; */
     transform: scale(0.8);
 }
 
@@ -682,11 +590,6 @@ div.logContainer {
     font-size: var(--fs-xs);
     color: var(--text-3);
 }
-
-/* .logs {
-    padding-left: 1rem;
-    padding-right: 1rem;
-} */
 
 .logContainer {
     padding: 10px var(--sp-3);
@@ -735,11 +638,6 @@ div.logContainer {
 
 .logContainer .logContainerGrid .log-tags {
     grid-area: log-tags;
-    /* color: #5b6369; */
-    /* font-size: 0.7rem; */
-    /* text-transform: lowercase; */
-    /* text-transform: uppercase; */
-    /* font-weight: 500; */
 }
 
 .logContainer .logContainerGrid .tags {
@@ -890,14 +788,6 @@ div.logContainer {
     text-align: center;
 }
 
-/* #trackDistraction:hover {
-    transform: scale(1.5);
-}
-
-#trackDistraction:hover > i {
-    color: #ff5959 !important;
-} */
-
 .pull-request {
     border-radius: var(--r-sm);
     padding: var(--sp-2) var(--sp-3);
@@ -910,7 +800,6 @@ div.logContainer {
 
 .timeline-gap {
     border: solid 1px hsl(191 81% 55% / 1);
-    /* border-radius: 10px; */
     background-color: hsl(191.16deg 100% 91.57% / 70%);
     opacity: 0.8;
 }
@@ -960,21 +849,9 @@ div.logContainer {
 .kaboom-group {
     display: flex;
     flex-direction: row;
-    /* gap: 0.07rem; */
     align-items: center;
     flex-wrap: wrap;
     border-radius: 3rem;
-
-    /* .kaboom-button {
-        margin-left: -1rem;
-        transition: margin-left 0.2s ease-out;
-    }
-
-    &:hover {
-        .kaboom-button {
-            margin-left: 0;
-        }
-    } */
 }
 
 .draggable {
@@ -990,22 +867,6 @@ div.logContainer {
     background-color: var(--surface-2);
     border-width: 1px;
 }
-
-/* .kaboom-group button:nth-of-type(n+2) {
-    display:none;
-}
-
-.kaboom-group:hover button {
-    display:block;
-} */
-
-/* .kaboom-text {
-    display: none;
-}
-
-.btn.kaboom-button:hover .kaboom-text {
-    display: block;
-} */
 
 /* toastr — card style with semantic left bar. sds.css forces .toast { border: 0 !important },
    so the hairline and the bar are drawn with inset shadows instead of borders. */
