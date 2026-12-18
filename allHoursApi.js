@@ -5,6 +5,10 @@ function AllHoursApi(
 
     var baseName = 'AH API';
     var baseUrl = 'https://api4.allhours.com/api/v1/';
+    var tokenUrl = 'https://login.spica.com/connect/token';
+
+    // var baseUrl = 'https://dev-api.allhours.com/api/v1/';
+    // var tokenUrl = 'https://dev-auth.allhours.com/connect/token';
 
     var _this = this;
     _this.options = options;
@@ -71,7 +75,7 @@ function AllHoursApi(
                 var urlencoded = Object.keys(loginData).map(key => encodeURIComponent(key) + "=" + encodeURIComponent(loginData[key])).join('&');
 
                 $.ajax({
-                    url: "https://login.spica.com/connect/token",
+                    url: tokenUrl,
                     dataType: 'json',
                     processData: false,
                     contentType: 'application/x-www-form-urlencoded',
@@ -109,7 +113,7 @@ function AllHoursApi(
                 var urlencoded = Object.keys(refreshData).map(key => encodeURIComponent(key) + "=" + encodeURIComponent(refreshData[key])).join('&');
 
                 $.ajax({
-                    url: "https://login.spica.com/connect/token",
+                    url: tokenUrl,
                     dataType: 'json',
                     processData: false,
                     contentType: 'application/x-www-form-urlencoded',

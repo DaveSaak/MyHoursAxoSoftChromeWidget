@@ -10,65 +10,68 @@
     --panel-border: rgba(220, 233, 245, 0.95);
 }
 
-/* Popup Themes */
-body.theme-frost {
-    --spica-ink: #6b8aae;
-    --theme-primary: #a8c9e0;
-    --theme-secondary: #c8e1f0;
-    --theme-accent: #a8c9e0;
-    --popup-bg: #ffffff;
-    --panel-bg: rgba(255, 255, 255, 0.95);
-    --panel-border: rgba(220, 233, 245, 0.95);
+/* Design tokens (popup refresh) — new names only, safe for the options page */
+:root {
+    --surface-0: #f6f7f9;
+    --surface-1: #ffffff;
+    --surface-2: #f1f3f5;
+    --border: #e4e7ec;
+
+    --text-1: #1d2330;
+    --text-2: #5b6475;
+    --text-3: #8a93a3;
+
+    --accent: #2589BF;
+    --accent-contrast: #ffffff;
+    --c-danger: #d64545;
+    --c-success: #2f9e62;
+
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-pill: 999px;
+
+    --shadow-1: 0 1px 2px rgb(16 24 40 / .06);
+    --shadow-2: 0 4px 12px rgb(16 24 40 / .10);
+
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+
+    --fs-xs: 11px;
+    --fs-sm: 12px;
+    --fs-md: 13px;
+    --fs-lg: 15px;
+    --fs-xl: 22px;
+
+    --ease: 150ms ease;
+    --font: 'Inter', 'Inter script=latin rev=2', 'Segoe UI', system-ui, sans-serif;
 }
 
-body.theme-forrest {
-    --spica-ink: #1f3b2c;
-    --theme-primary: #2f6a4c;
-    --theme-secondary: #4d9982;
-    --theme-accent: #7a4c35;
-    --popup-bg: #eaf3ec;
-    --panel-bg: rgba(255, 255, 255, 0.9);
-    --panel-border: rgba(190, 214, 197, 0.88);
-}
+/* Popup Themes — each theme only sets its accent (+ optional faint surface tint) */
+body.theme-spica   { --accent: #2589BF; }
+body.theme-frost   { --accent: #5b8db8; }
+body.theme-forrest { --accent: #2f6a4c; --surface-0: #f4f7f5; }
+body.theme-bloom   { --accent: #c34f86; --surface-0: #faf6f8; }
+body.theme-desert  { --accent: #8b735d; --surface-0: #f8f6f3; }
+body.theme-meadow  { --accent: #6b8e23; --surface-0: #f6f8f2; }
+body.theme-aurora  { --accent: #6e7fd6; --surface-0: #f5f6fb; }
+body.theme-cave    { --accent: #4a5568; }
 
-body.theme-bloom {
-    --spica-ink: #4a2743;
-    --theme-primary: #c34f86;
-    --theme-secondary: #e67ea9;
-    --theme-accent: #df4d74;
-    --popup-bg: #fff1f7;
-    --panel-bg: rgba(255, 255, 255, 0.9);
-    --panel-border: rgba(236, 194, 214, 0.88);
-}
+/* Derived tokens + legacy aliases. Must be declared on body (not :root) so
+   color-mix() resolves against the active theme's --accent. */
+body[class*="theme-"] {
+    --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+    --accent-strong: color-mix(in srgb, var(--accent) 85%, #000);
 
-body.theme-desert {
-    --spica-ink: #3f3328;
-    --theme-primary: #8b735d;
-    --theme-secondary: #c2ad96;
-    --theme-accent: #b87962;
-    --popup-bg: #f5efe6;
-    --panel-bg: rgba(255, 250, 244, 0.92);
-    --panel-border: rgba(216, 198, 178, 0.88);
-}
-
-body.theme-meadow {
-    --spica-ink: #2d3d1f;
-    --theme-primary: #6b8e23;
-    --theme-secondary: #9acd32;
-    --theme-accent: #daa520;
-    --popup-bg: #f5f9e9;
-    --panel-bg: rgba(255, 255, 255, 0.92);
-    --panel-border: rgba(200, 220, 160, 0.85);
-}
-
-body.theme-aurora {
-    --spica-ink: #22324c;
-    --theme-primary: #6e7fd6;
-    --theme-secondary: #64cddb;
-    --theme-accent: #f28cab;
-    --popup-bg: #f3f6ff;
-    --panel-bg: rgba(255, 255, 255, 0.92);
-    --panel-border: rgba(204, 214, 244, 0.88);
+    --spica-ink: var(--text-1);
+    --theme-primary: var(--accent);
+    --theme-secondary: var(--accent);
+    --theme-accent: var(--accent);
+    --popup-bg: var(--surface-0);
+    --panel-bg: var(--surface-1);
+    --panel-border: var(--border);
 }
 
 /* Options Page Themes */

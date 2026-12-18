@@ -59,7 +59,7 @@ function RatioView(allHoursApi, options, viewContainer) {
                                         type: 'line',
                                         data: thresholdLowArray,
                                         fill: false,
-                                        borderColor: '#3c5081',
+                                        borderColor: themeColor('--text-3'),
                                         borderWidth: 1,
                                         pointRadius: 0,
                                         showTooltips: false
@@ -70,7 +70,7 @@ function RatioView(allHoursApi, options, viewContainer) {
                                         data: thresholdHighArray,
                                         borderWidth: 1,
                                         fill: false,
-                                        borderColor: '#3c5081',
+                                        borderColor: themeColor('--text-3'),
                                         pointRadius: 0,
                                         showTooltips: false
                                     },

@@ -55,12 +55,6 @@
     <link
         rel="stylesheet"
         type="text/css"
-        href="popup.css"
-        media="screen"
-    />
-    <link
-        rel="stylesheet"
-        type="text/css"
         href="bulma.css"
         media="screen"
     />
@@ -90,14 +84,17 @@
         type="text/css"
         href="css/solid.min.css"
     />
+    <link
+        rel="stylesheet"
+        type="text/css"
+        href="popup.css"
+        media="screen"
+    />
     <!-- <link rel="stylesheet" type="text/css" href="css/light.min.css"/> -->
 
 </head>
 
-<body
-    class="narrow d-flex flex-row theme-spica"
-    style="font-family: 'Inter script=latin rev=2', 'Nunito Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;"
->
+<body class="narrow d-flex flex-row theme-spica">
 
     <ul
         class="nav nav-pills mt-3 pt-2 pb-1 pl-2 d-flex flex-column main-nav"
@@ -162,7 +159,12 @@
                 role="tab"
                 aria-controls="pills-ratio"
                 aria-selected="true"
-            >Ratio</a>
+            >
+                <div class="nav-item-icon-container">
+                    <i class="fa-solid fa-fw fa-scale-balanced"></i>
+                </div>
+                Ratio
+            </a>
         </li>
         <li
             id="nav-balance"
